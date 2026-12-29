@@ -38,9 +38,7 @@ During `build_museum()`, you will be asked to:
 1. Select the corners of the valid image region: top left, top right, bottom right, bottom left.
 2. Select three pairs of matching features, each time clicking near the left end and then the same feature near the right end.
 
-## Known issue
-
-`build_museum()` overwrites `museum_closed.mat` and stores the panorama as `finalPanorama`, while `museum_viewer` reads `closedPanorama`. Keep a copy of the original file before rebuilding.
+`build_museum()` overwrites `museum_closed.mat`, so keep a copy if you want the original reconstruction.
 
 ## Files
 

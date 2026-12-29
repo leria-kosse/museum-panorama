@@ -1,4 +1,4 @@
-function [rectifiedPanorama, finalPanorama] = finalize_panorama(panorama, canvas, totalWeights, firstFrameCenter, verticalScale)
+function [rectifiedPanorama, closedPanorama] = finalize_panorama(panorama, canvas, totalWeights, firstFrameCenter, verticalScale)
 % FINALIZE_PANORAMA produces two representations of the museum: an
 % rectified panorama and a loop-closed panorama cylinder.
 % 
@@ -100,15 +100,15 @@ for offset = [0,period]
         closedSum(:,:,channel) = closedSum(:,:,channel) + single(sampledValues.*fade);
     end
 end
-finalPanorama = closedSum ./ max(closedWeights,eps('single'));
+closedPanorama = closedSum ./ max(closedWeights,eps('single'));
 closedCenterRow = firstFrameCenter(2)-verticalSlope*(firstFrameCenter(1)-1)-minimumY+1;
 closedVerticalScale = verticalScale;
 
 
 figure; 
-imshow(finalPanorama); 
+imshow(closedPanorama); 
 title('Closed 360-degree cylindrical panorama');
 
-imwrite(finalPanorama,'museum_closed_2.png');
-save('museum_closed.mat','finalPanorama','closedCenterRow','closedVerticalScale');
+imwrite(closedPanorama,'museum_closed_2.png');
+save('museum_closed.mat','closedPanorama','closedCenterRow','closedVerticalScale');
 end
