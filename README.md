@@ -20,7 +20,7 @@ The viewer gives the impression of a 3D room, but the pipeline does not recover 
 ## Requirements
 
 - MATLAB with the Image Processing Toolbox
-- `gkern.m` and `maxima.m`, CSC 262 lab helper functions that are **not included** here. Both stitching pipelines need them on the MATLAB path; the viewer does not.
+- An extra library that was installed on the computer I used, which provides the `gkern` and `maxima` functions. It is **not included** in this repository. Both stitching pipelines need it on the MATLAB path; the viewer does not.
 
 ## Usage
 
