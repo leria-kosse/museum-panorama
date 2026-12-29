@@ -1,0 +1,7 @@
+.DS_Store
+*.asv
+*.m~
+# Redundant bundle of the source files
+final_code.zip
+# Original video (not included)
+pictures/museum_vid.mp4
